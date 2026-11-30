@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142b39">
+  <title>Shoping | Discover Great Finds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Shoping home"><span class="brand-mark">S</span><span>shoping<span class="brand-dot">.</span></span></a>
+    <nav class="desktop-nav"><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a></nav>
+    <div class="header-actions">
+      <button class="icon-button" aria-label="Open search" onclick="document.getElementById('searchInput').focus()">⌕</button>
+      <button class="login-trigger" onclick="openAuth('login')">Log in</button>
+      <button class="signup-trigger" onclick="openAuth('register')">Sign up</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> YOUR NEXT GREAT FIND STARTS HERE</p>
+        <h1>Good finds.<br><em>Great vibes.</em></h1>
+        <p class="hero-description">Explore handpicked finds and shop directly from our trusted Shopee product links.</p>
+        <a class="primary-button" href="#products">Explore products <span>↗</span></a>
+        <div class="hero-note"><span class="note-icon">✦</span> Easy browsing · Shopee checkout</div>
+      </div>
+      <div class="hero-art" aria-label="Decorative shopping illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="floating-card card-back"><span>JUST FOR YOU</span><b>Little things<br>you'll love.</b></div>
+        <div class="shopping-bag"><div class="bag-handle"></div><span>S</span></div>
+        <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div>
+        <div class="floating-pill">CURATED FINDS</div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Featured products</h2><p class="section-subtitle">Tap a product to view it on Shopee.</p></div>
+        <div class="product-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." oninput="filterProducts()"></label></div>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-name="featured product one">
+          <div class="product-visual visual-one"><span class="product-number">01</span><span class="product-symbol">✧</span><span class="visual-caption">A LITTLE FAVORITE</span></div>
+          <div class="product-info"><div><p class="product-category">FEATURED FIND</p><h3>Featured Product 01</h3><p class="product-desc">Discover the details on Shopee.</p></div><a class="shop-link" href="https://s.shopee.ph/1gKaMMDYsl" target="_blank" rel="noopener noreferrer" aria-label="View featured product 1 on Shopee">↗</a></div>
+          <a class="product-cta" href="https://s.shopee.ph/1gKaMMDYsl" target="_blank" rel="noopener noreferrer">View on Shopee <span>→</span></a>
+        </article>
+        <article class="product-card" data-name="featured product two">
+          <div class="product-visual visual-two"><span class="product-number">02</span><span class="product-symbol">◇</span><span class="visual-caption">PICKED FOR YOU</span></div>
+          <div class="product-info"><div><p class="product-category">FEATURED FIND</p><h3>Featured Product 02</h3><p class="product-desc">Discover the details on Shopee.</p></div><a class="shop-link" href="https://s.shopee.ph/9Kk1UVIZEn" target="_blank" rel="noopener noreferrer" aria-label="View featured product 2 on Shopee">↗</a></div>
+          <a class="product-cta" href="https://s.shopee.ph/9Kk1UVIZEn" target="_blank" rel="noopener noreferrer">View on Shopee <span>→</span></a>
+        </article>
+        <article class="product-card" data-name="featured product three">
+          <div class="product-visual visual-three"><span class="product-number">03</span><span class="product-symbol">✺</span><span class="visual-caption">DAILY DISCOVERY</span></div>
+          <div class="product-info"><div><p class="product-category">FEATURED FIND</p><h3>Featured Product 03</h3><p class="product-desc">Discover the details on Shopee.</p></div><a class="shop-link" href="https://s.shopee.ph/9V3RgpTd1T" target="_blank" rel="noopener noreferrer" aria-label="View featured product 3 on Shopee">↗</a></div>
+          <a class="product-cta" href="https://s.shopee.ph/9V3RgpTd1T" target="_blank" rel="noopener noreferrer">View on Shopee <span>→</span></a>
+        </article>
+        <article class="product-card" data-name="featured product four">
+          <div class="product-visual visual-four"><span class="product-number">04</span><span class="product-symbol">❋</span><span class="visual-caption">WORTH A LOOK</span></div>
+          <div class="product-info"><div><p class="product-category">FEATURED FIND</p><h3>Featured Product 04</h3><p class="product-desc">Discover the details on Shopee.</p></div><a class="shop-link" href="https://s.shopee.ph/80Edu7Qyen" target="_blank" rel="noopener noreferrer" aria-label="View featured product 4 on Shopee">↗</a></div>
+          <a class="product-cta" href="https://s.shopee.ph/80Edu7Qyen" target="_blank" rel="noopener noreferrer">View on Shopee <span>→</span></a>
+        </article>
+      </div>
+      <p class="no-results" id="noResults" hidden>No matching products found. Try another search.</p>
+    </section>
+
+    <section class="about-strip" id="about"><div class="about-icon">✦</div><div><p class="eyebrow">A SIMPLE WAY TO SHOP</p><h2>Browse here. Checkout on Shopee.</h2><p>Product links take you to Shopee, where you can review the listing, seller details, price and checkout securely on their platform.</p></div><a href="#products" class="text-link">Browse finds →</a></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>shoping<span class="brand-dot">.</span></span></a><p>© 2026 Shoping. Product listings and checkout are provided by Shopee sellers.</p><a href="#home">Back to top ↑</a></footer>
+
+  <div class="modal-backdrop" id="authModal" hidden onclick="if(event.target===this)closeAuth()">
+    <section class="glass-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" aria-label="Close" onclick="closeAuth()">×</button>
+      <div class="modal-brand">S<span>.</span></div>
+      <p class="eyebrow modal-eyebrow">WELCOME TO SHOPING</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="modal-copy" id="authCopy">Log in to your Shoping account.</p>
+      <form id="authForm" onsubmit="submitAuth(event)">
+        <div class="field-group"><input type="email" id="emailInput" placeholder=" " autocomplete="email" required><label for="emailInput">Enter your email</label></div>
+        <div class="field-group"><input type="password" id="passInput" placeholder=" " autocomplete="current-password" required minlength="8"><label for="passInput">Enter your password (8+ characters)</label></div>
+        <label class="remember-wrap"><input type="checkbox" id="rememberInput"><span>Remember this device</span></label>
+        <button class="login-btn" type="submit" id="authSubmit">Log in <span>→</span></button>
+      </form>
+      <p class="auth-message" id="authMessage" role="status">Account sign-in is a visual preview. Secure account authentication has not been connected yet. You can browse and shop without logging in.</p>
+      <p class="register-text"><span id="switchPrompt">Don't have an account?</span> <button type="button" id="switchAuth" onclick="switchAuth()">Create account</button></p>
+    </section>
+  </div>
+
+  <script>
+    let authMode = "login";
+    function openAuth(mode) {
+      authMode = mode;
+      updateAuth();
+      document.getElementById("authModal").hidden = false;
+      document.getElementById("emailInput").focus();
+    }
+    function closeAuth() { document.getElementById("authModal").hidden = true; }
+    function switchAuth() { authMode = authMode === "login" ? "register" : "login"; updateAuth(); }
+    function updateAuth() {
+      const registering = authMode === "register";
+      document.getElementById("authTitle").textContent = registering ? "Create your account" : "Welcome back";
+      document.getElementById("authCopy").textContent = registering ? "Join Shoping and keep your finds in one place." : "Log in to your Shoping account.";
+      document.getElementById("authSubmit").innerHTML = (registering ? "Create account" : "Log in") + " <span>→</span>";
+      document.getElementById("passInput").autocomplete = registering ? "new-password" : "current-password";
+      document.getElementById("switchPrompt").textContent = registering ? "Already have an account?" : "Don't have an account?";
+      document.getElementById("switchAuth").textContent = registering ? "Log in" : "Create account";
+      document.getElementById("authMessage").textContent = "Account sign-in is a visual preview. Secure account authentication has not been connected yet. You can browse and shop without logging in.";
+    }
+    function submitAuth(event) {
+      event.preventDefault();
+      document.getElementById("authMessage").textContent = "Your form is ready, but secure account registration and login have not been connected. No password has been saved. Please continue browsing or connect a secure authentication service before using customer accounts.";
+    }
+    function filterProducts() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      let visible = 0;
+      document.querySelectorAll(".product-card").forEach(card => {
+        const match = card.dataset.name.includes(term);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      document.getElementById("noResults").hidden = visible !== 0;
+    }
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeAuth(); });
+  </script>
+</body>
+</html>
