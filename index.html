@@ -84,40 +84,24 @@
       <p class="eyebrow modal-eyebrow">WELCOME TO SHOPING</p>
       <h2 id="authTitle">Welcome back</h2>
       <p class="modal-copy" id="authCopy">Log in to your Shoping account.</p>
-      <form id="authForm" onsubmit="submitAuth(event)">
-        <div class="field-group"><input type="email" id="emailInput" placeholder=" " autocomplete="email" required><label for="emailInput">Enter your email</label></div>
-        <div class="field-group"><input type="password" id="passInput" placeholder=" " autocomplete="current-password" required minlength="8"><label for="passInput">Enter your password (8+ characters)</label></div>
-        <label class="remember-wrap"><input type="checkbox" id="rememberInput"><span>Remember this device</span></label>
-        <button class="login-btn" type="submit" id="authSubmit">Log in <span>→</span></button>
-      </form>
-      <p class="auth-message" id="authMessage" role="status">Account sign-in is a visual preview. Secure account authentication has not been connected yet. You can browse and shop without logging in.</p>
-      <p class="register-text"><span id="switchPrompt">Don't have an account?</span> <button type="button" id="switchAuth" onclick="switchAuth()">Create account</button></p>
+      <div class="google-auth-area">
+        <button class="google-btn" id="googleSignInBtn" type="button" onclick="signInWithGoogle()">
+          <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.38 38.05 46.98 31.95 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <p class="auth-message" id="authMessage" role="status">Sign in securely with your Google account.</p>
+        <p class="register-text" id="authAccountStatus">New here? Your Google account will be registered automatically. Returning customers can use the same button to log in.</p>
+        <button class="logout-btn" id="googleSignOutBtn" type="button" onclick="signOutShoping()" hidden>Log out</button>
+      </div>
     </section>
   </div>
   <script>
-    let authMode = "login";
     function openAuth(mode) {
-      authMode = mode;
-      updateAuth();
+      document.getElementById("authTitle").textContent = mode === "register" ? "Create your account" : "Welcome back";
+      document.getElementById("authCopy").textContent = "Use your Google account to securely access Shoping.";
       document.getElementById("authModal").hidden = false;
-      document.getElementById("emailInput").focus();
     }
     function closeAuth() { document.getElementById("authModal").hidden = true; }
-    function switchAuth() { authMode = authMode === "login" ? "register" : "login"; updateAuth(); }
-    function updateAuth() {
-      const registering = authMode === "register";
-      document.getElementById("authTitle").textContent = registering ? "Create your account" : "Welcome back";
-      document.getElementById("authCopy").textContent = registering ? "Join Shoping and keep your finds in one place." : "Log in to your Shoping account.";
-      document.getElementById("authSubmit").innerHTML = (registering ? "Create account" : "Log in") + " <span>→</span>";
-      document.getElementById("passInput").autocomplete = registering ? "new-password" : "current-password";
-      document.getElementById("switchPrompt").textContent = registering ? "Already have an account?" : "Don't have an account?";
-      document.getElementById("switchAuth").textContent = registering ? "Log in" : "Create account";
-      document.getElementById("authMessage").textContent = "Account sign-in is a visual preview. Secure account authentication has not been connected yet. You can browse and shop without logging in.";
-    }
-    function submitAuth(event) {
-      event.preventDefault();
-      document.getElementById("authMessage").textContent = "Your form is ready, but secure account registration and login have not been connected. No password has been saved. Please continue browsing or connect a secure authentication service before using customer accounts.";
-    }
     function filterProducts() {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
       let visible = 0;
@@ -129,6 +113,95 @@
       document.getElementById("noResults").hidden = visible !== 0;
     }
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeAuth(); });
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // Replace these values with the Web App configuration from your Firebase project.
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_FIREBASE_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_FIREBASE_PROJECT_ID",
+      appId: "YOUR_FIREBASE_APP_ID"
+    };
+
+    const googleButton = document.getElementById("googleSignInBtn");
+    const authMessage = document.getElementById("authMessage");
+    const signOutButton = document.getElementById("googleSignOutBtn");
+    const accountStatus = document.getElementById("authAccountStatus");
+    const headerLogin = document.querySelector(".login-trigger");
+    const headerSignup = document.querySelector(".signup-trigger");
+    const configReady = Object.values(firebaseConfig).every(value => value && !value.startsWith("YOUR_"));
+
+    let auth = null;
+    let googleProvider = null;
+
+    if (!configReady) {
+      authMessage.textContent = "Google sign-in setup is not finished yet. Add your Firebase Web App configuration to activate this button.";
+      googleButton.disabled = true;
+      googleButton.title = "Firebase configuration required";
+    } else {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      googleProvider = new GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: "select_account" });
+      setPersistence(auth, browserLocalPersistence).catch(error => {
+        authMessage.textContent = "Could not enable saved sign-in: " + error.message;
+      });
+
+      onAuthStateChanged(auth, user => {
+        if (user) {
+          const displayName = user.displayName || user.email || "Google user";
+          authMessage.textContent = "You're signed in as " + (user.email || displayName) + ".";
+          accountStatus.textContent = "Welcome to Shoping, " + displayName + "!";
+          googleButton.textContent = "Continue with another Google account";
+          signOutButton.hidden = false;
+          headerLogin.textContent = "My account";
+          headerSignup.hidden = true;
+        } else {
+          authMessage.textContent = "Sign in securely with your Google account.";
+          accountStatus.textContent = "New here? Your Google account will be registered automatically. Returning customers can use the same button to log in.";
+          googleButton.innerHTML = '<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.38 38.05 46.98 31.95 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.17 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Continue with Google';
+          googleButton.disabled = false;
+          signOutButton.hidden = true;
+          headerLogin.textContent = "Log in";
+          headerSignup.hidden = false;
+        }
+      });
+    }
+
+    window.signInWithGoogle = async function () {
+      if (!auth || !googleProvider) {
+        authMessage.textContent = "Firebase setup is required before Google sign-in can work.";
+        return;
+      }
+      googleButton.disabled = true;
+      authMessage.textContent = "Opening Google sign-in…";
+      try {
+        await signInWithPopup(auth, googleProvider);
+        closeAuth();
+      } catch (error) {
+        const messages = {
+          "auth/popup-closed-by-user": "The Google sign-in window was closed before completion.",
+          "auth/unauthorized-domain": "This website domain is not authorized in Firebase Authentication settings.",
+          "auth/popup-blocked": "Your browser blocked the Google sign-in popup. Allow popups and try again."
+        };
+        authMessage.textContent = messages[error.code] || "Google sign-in failed: " + error.message;
+      } finally {
+        googleButton.disabled = false;
+      }
+    };
+
+    window.signOutShoping = async function () {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        authMessage.textContent = "You have been logged out.";
+      } catch (error) {
+        authMessage.textContent = "Could not log out: " + error.message;
+      }
+    };
   </script>
 </body>
 </html>
