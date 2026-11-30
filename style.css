@@ -188,3 +188,12 @@ footer>a:last-child{font-weight:700}
  .product-visual{height:190px}
  .product-info{min-height:135px}
 }
+
+
+/* Google account sign-in */
+.google-auth-area{display:grid;gap:14px;margin-top:22px}
+.google-btn{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 18px;border:1px solid #d9e1df;border-radius:14px;background:#fff;color:#203b38;font:700 15px inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.google-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,43,57,.10)}
+.google-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.google-btn svg{width:21px;height:21px;flex:0 0 21px}
+.logout-btn{border:0;background:transparent;color:#27675b;font:600 14px inherit;text-decoration:underline;cursor:pointer;padding:8px}
